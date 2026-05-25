@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INUKA Collection | Kat La Parfuma</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F8F8F8; }
+    .font-luxury { font-family: 'Playfair Display', serif; }
+    .video-overlay-gradient { background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.7) 100%); }
+    .hero-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    .shop-dropdown-content { opacity: 0; visibility: hidden; transition: opacity 250ms ease-out, transform 250ms ease-out; transform: translateY(10px); pointer-events: none; }
+    .shop-collection-container:hover .shop-dropdown-content { opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto; }
+    .shop-arrow-icon { transition: transform 250ms ease-out; }
+    .shop-collection-container:hover .shop-arrow-icon { transform: rotate(180deg); }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { 'primary-gold': '#A37F38', 'secondary-dark': '#1C1C1C', 'soft-cream': '#F8F8F8', 'dark-gray': '#333333', 'inuka-purple': '#6B4EE6' }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="text-dark-gray">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 shadow-2xl backdrop-blur-sm bg-secondary-dark/95 border-b border-primary-gold/30">
+    <nav class="text-white py-4 px-6 md:px-12 flex justify-between items-center max-w-7xl mx-auto">
+      <button id="mobile-menu-btn" class="md:hidden text-white hover:text-primary-gold transition duration-300 p-2 rounded-md">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+      </button>
+      <a href="main.html" class="whitespace-nowrap text-2xl md:text-3xl font-luxury font-bold tracking-widest mx-auto md:mx-0 order-2 md:order-1 hover:text-primary-gold transition">Kat La Parfuma</a>
+      <div class="hidden md:flex items-center gap-8 order-2">
+        <a href="main.html" class="group relative text-sm uppercase tracking-wide font-medium hover:text-primary-gold transition"><span>Home</span><span class="absolute left-0 bottom-[-5px] w-full h-[1px] bg-primary-gold origin-left scale-x-0 transition-transform group-hover:scale-x-100"></span></a>
+        <div class="relative inline-block shop-collection-container">
+          <button class="flex items-center space-x-1 text-sm uppercase tracking-wide font-medium text-primary-gold border-b-2 border-primary-gold pb-1">Shop Collection<svg class="h-4 w-4 ml-1 shop-arrow-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button>
+          <div class="shop-dropdown-content absolute w-56 mt-4 bg-white rounded-xl shadow-2xl z-20 border border-gray-100 right-0">
+            <a href="products.html" class="block px-4 py-3 text-dark-gray hover:bg-soft-cream hover:text-primary-gold text-sm font-semibold">Shop All Products</a>
+            <div class="border-t border-gray-200"></div>
+            <div class="px-4 py-2 text-xs text-gray-400 uppercase bg-gray-50">Our Brands</div>
+            <a href="arthurford.html" class="block px-4 py-3 text-dark-gray hover:bg-soft-cream hover:text-primary-gold text-sm flex items-center"><span class="w-2 h-2 bg-gray-300 rounded-full mr-2"></span>Arthur Ford</a>
+            <a href="inuka.html" class="block px-4 py-3 text-inuka-purple bg-soft-cream font-semibold text-sm flex items-center"><span class="w-2 h-2 bg-inuka-purple rounded-full mr-2"></span>INUKA</a>
+            <div class="border-t border-gray-200"></div>
+            <div class="px-4 py-2 text-xs text-gray-400 uppercase bg-gray-50">Categories</div>
+            <a href="perfumes.html" class="block px-4 py-2 text-dark-gray hover:bg-soft-cream hover:text-primary-gold text-sm">Perfumes</a>
+            <a href="lotions.html" class="block px-4 py-2 text-dark-gray hover:bg-soft-cream hover:text-primary-gold text-sm">Body Care</a>
+          </div>
+        </div>
+        <a href="main.html#about-us" class="group relative text-sm uppercase tracking-wide font-medium hover:text-primary-gold transition"><span>About</span><span class="absolute left-0 bottom-[-5px] w-full h-[1px] bg-primary-gold origin-left scale-x-0 transition-transform group-hover:scale-x-100"></span></a>
+        <a href="main.html#contact-us" class="group relative text-sm uppercase tracking-wide font-medium hover:text-primary-gold transition"><span>Contact</span><span class="absolute left-0 bottom-[-5px] w-full h-[1px] bg-primary-gold origin-left scale-x-0 transition-transform group-hover:scale-x-100"></span></a>
+      </div>
+      <div class="flex items-center gap-4 order-3 text-xl">
+        <a href="admin-login.html" class="hidden md:flex items-center gap-2 px-4 py-2 bg-primary-gold/20 border border-primary-gold/50 rounded-full text-sm text-primary-gold hover:bg-primary-gold hover:text-secondary-dark transition"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg><span class="text-xs font-semibold uppercase">Admin</span></a>
+        <a href="main.html#contact-us" class="relative text-white hover:text-primary-gold transition"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg><span class="absolute top-[-8px] right-[-8px] bg-primary-gold text-secondary-dark text-xs font-bold w-4 h-4 flex items-center justify-center rounded-full ring-2 ring-secondary-dark">3</span></a>
+      </div>
+    </nav>
+    <nav id="mobile-menu" class="md:hidden hidden flex-col bg-secondary-dark/95 border-t border-primary-gold/30 py-2">
+      <a href="products.html" class="px-6 py-3 text-white hover:bg-primary-gold transition border-b border-gray-800 text-sm uppercase">Shop All</a>
+      <div class="px-6 py-2 text-xs text-gray-400 uppercase bg-gray-800">Brands</div>
+      <a href="arthurford.html" class="px-6 py-3 text-white hover:bg-primary-gold border-b border-gray-800 text-sm pl-10">Arthur Ford</a>
+      <a href="inuka.html" class="px-6 py-3 text-inuka-purple bg-gray-800 border-b border-gray-800 text-sm pl-10 font-semibold">INUKA</a>
+      <a href="main.html#about-us" class="px-6 py-3 text-white hover:bg-primary-gold transition border-b border-gray-800 text-sm uppercase">About</a>
+      <a href="main.html#contact-us" class="px-6 py-3 text-white hover:bg-primary-gold transition border-b border-gray-800 text-sm uppercase">Contact</a>
+      <a href="admin-login.html" class="px-6 py-3 text-primary-gold hover:bg-primary-gold hover:text-secondary-dark transition border-b border-gray-800 text-sm uppercase font-semibold">Admin Sign In</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="relative h-[60vh] flex items-center justify-center text-center overflow-hidden bg-gradient-to-br from-inuka-purple via-purple-800 to-secondary-dark">
+      <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 40px 40px;"></div>
+      <div class="relative z-10 p-8 max-w-4xl mx-4">
+        <span class="inline-block px-4 py-1 bg-white/20 text-white rounded-full text-sm font-semibold mb-4 border border-white/30">Luxury Brand</span>
+        <h1 class="text-5xl md:text-7xl font-luxury font-bold text-white mb-4">INUKA</h1>
+        <p class="text-xl md:text-2xl font-light text-white/80 italic mb-6">Elevate your everyday with premium quality</p>
+        <a href="#products" class="inline-block px-10 py-4 bg-white text-inuka-purple font-bold rounded-full uppercase tracking-wider hover:bg-white/90 transition shadow-xl">Shop INUKA</a>
+      </div>
+    </section>
+
+    <!-- BRAND INFO -->
+    <section class="py-12 px-4 bg-white">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-2xl font-luxury font-bold text-secondary-dark mb-4">About INUKA</h2>
+        <p class="text-gray-600 leading-relaxed">INUKA is a proudly South African brand offering premium quality fragrances, cosmetics, and personal care products. With a commitment to excellence and affordability, INUKA brings luxury within reach. Now available at Kat La Parfuma in Modimolle.</p>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="py-16 px-4 bg-soft-cream">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-luxury font-bold text-center mb-12 text-secondary-dark">INUKA Collection</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-white p-6 rounded-3xl shadow-xl hover:shadow-2xl transition border border-inuka-purple/10 group">
+            <div class="overflow-hidden rounded-2xl mb-5"><img src="https://placehold.co/400x400/6B4EE6/FFFFFF?text=INUKA+Amethyst" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500"></div>
+            <h3 class="text-2xl font-bold text-secondary-dark mb-2">INUKA Amethyst</h3>
+            <p class="text-gray-600 mb-4">A captivating floral bouquet with notes of jasmine and violet.</p>
+            <span class="block text-2xl font-bold text-inuka-purple">R850</span>
+            <button class="w-full mt-4 py-3 bg-inuka-purple text-white rounded-full font-semibold hover:bg-inuka-purple/90 transition">Add to Cart</button>
+          </div>
+          <div class="bg-white p-6 rounded-3xl shadow-xl hover:shadow-2xl transition border border-inuka-purple/10 group">
+            <div class="overflow-hidden rounded-2xl mb-5"><img src="https://placehold.co/400x400/4A90A4/FFFFFF?text=INUKA+Aqua" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500"></div>
+            <h3 class="text-2xl font-bold text-secondary-dark mb-2">INUKA Aqua Fresh</h3>
+            <p class="text-gray-600 mb-4">Refreshing aquatic notes perfect for daily wear.</p>
+            <span class="block text-2xl font-bold text-inuka-purple">R750</span>
+            <button class="w-full mt-4 py-3 bg-inuka-purple text-white rounded-full font-semibold hover:bg-inuka-purple/90 transition">Add to Cart</button>
+          </div>
+          <div class="bg-white p-6 rounded-3xl shadow-xl hover:shadow-2xl transition border border-inuka-purple/10 group">
+            <div class="overflow-hidden rounded-2xl mb-5"><img src="https://placehold.co/400x400/C9A961/FFFFFF?text=INUKA+Gold" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500"></div>
+            <h3 class="text-2xl font-bold text-secondary-dark mb-2">INUKA Gold</h3>
+            <p class="text-gray-600 mb-4">Rich, warm tones of sandalwood and amber.</p>
+            <span class="block text-2xl font-bold text-inuka-purple">R950</span>
+            <button class="w-full mt-4 py-3 bg-inuka-purple text-white rounded-full font-semibold hover:bg-inuka-purple/90 transition">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-secondary-dark text-gray-400 py-10 px-4 border-t border-primary-gold/30">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div><h3 class="text-white text-xl font-luxury font-bold mb-4">Kat La Parfuma</h3><p class="text-sm">Premium fragrances and beauty essentials. Based in Modimolle, Limpopo.</p></div>
+        <div><h4 class="text-white font-semibold mb-4">Quick Links</h4><ul class="space-y-2 text-sm"><li><a href="main.html" class="hover:text-primary-gold transition">Home</a></li><li><a href="products.html" class="hover:text-primary-gold transition">All Products</a></li><li><a href="arthurford.html" class="hover:text-primary-gold transition">Arthur Ford</a></li><li><a href="inuka.html" class="text-inuka-purple">INUKA</a></li></ul></div>
+        <div><h4 class="text-white font-semibold mb-4">Contact</h4><ul class="space-y-2 text-sm"><li>📍 Modimolle, Limpopo</li><li>📞 <a href="tel:+27711234567" class="hover:text-primary-gold">071-123-4567</a></li><li>📧 <a href="mailto:info@katlegofragrance.co.za" class="hover:text-primary-gold">info@katlegofragrance.co.za</a></li></ul></div>
+      </div>
+      <div class="border-t border-gray-700 pt-6 flex flex-col md:flex-row justify-between items-center text-sm"><p>&copy; 2025 Kat La Parfuma. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

@@ -1,221 +1,592 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All Products | Katlego Fragrances</title>
-  <link rel="stylesheet" href="main.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Products | Kat La Parfuma</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* --- Local Additions (for scroll design) --- */
-    .products-hero {
-      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url("Restored/productsBanner.jpg") center/cover no-repeat;
-      height: 45vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      text-align: center;
-      border-radius: 0 0 25px 25px;
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8F8F8;
     }
-
-    .products-hero h1 {
-      font-size: 2.8rem;
-      font-weight: 600;
+    .font-luxury {
+      font-family: 'Playfair Display', serif;
     }
-
-    .product-section {
-      padding: 60px 20px;
-      background: #f9f9f9;
+    .video-overlay-gradient {
+      background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.7) 100%);
     }
-
-    .product-section h2 {
-      text-align: center;
-      font-size: 2rem;
-      color: #111;
-      margin-bottom: 20px;
+    .hero-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 1;
     }
-
-    .product-controls {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .product-controls input {
-      padding: 10px 20px;
-      width: 300px;
-      max-width: 90%;
-      border-radius: 30px;
-      border: 1px solid #ccc;
-      outline: none;
-      transition: all 0.3s ease;
-    }
-
-    .product-controls input:focus {
-      border-color: #b8860b;
-      box-shadow: 0 0 6px rgba(184,134,11,0.3);
-    }
-
-    .scroll-grid {
-      display: flex;
-      overflow-x: auto;
-      scroll-behavior: smooth;
-      gap: 20px;
-      padding: 10px;
-      scrollbar-width: thin;
-      scrollbar-color: #b8860b #eee;
-    }
-
+    /* Custom Scrollbar for product grids */
     .scroll-grid::-webkit-scrollbar {
-      height: 10px;
+      height: 8px;
     }
-
     .scroll-grid::-webkit-scrollbar-thumb {
-      background-color: #b8860b;
+      background-color: #A37F38;
       border-radius: 10px;
     }
-
     .scroll-grid::-webkit-scrollbar-track {
       background: #eee;
     }
-
-    .scroll-item {
-      flex: 0 0 250px;
-      background: #fff;
-      border-radius: 15px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      text-align: center;
-      transition: transform 0.3s;
+    /* Dropdown styles */
+    .shop-dropdown-content {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 250ms ease-out, transform 250ms ease-out;
+      transform: translateY(10px);
+      pointer-events: none;
     }
-
-    .scroll-item:hover {
-      transform: translateY(-5px);
+    .shop-collection-container:hover .shop-dropdown-content {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+      pointer-events: auto;
     }
-
-    .scroll-item img {
-      width: 100%;
-      height: 250px;
-      border-radius: 15px 15px 0 0;
-      object-fit: cover;
+    .shop-arrow-icon {
+      transition: transform 250ms ease-out;
     }
-
-    .scroll-item h3 {
-      color: #b8860b;
-      font-size: 1.1rem;
-      margin-top: 10px;
-    }
-
-    .scroll-item p {
-      padding: 0 10px 15px;
-      color: #555;
-      font-size: 0.9rem;
-    }
-
-    .section-divider {
-      border-top: 2px solid #ddd;
-      margin: 50px auto;
-      width: 80%;
+    .shop-collection-container:hover .shop-arrow-icon {
+      transform: rotate(180deg);
     }
   </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-gold': '#A37F38',
+            'secondary-dark': '#1C1C1C',
+            'soft-cream': '#F8F8F8',
+            'dark-gray': '#333333',
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body>
+<body class="text-dark-gray">
 
-  <!-- Top Menu -->
-  <div class="top-menu">
-    <a href="main.html">Home</a>
-    <a href="products.html" class="active">All Products</a>
-    <a href="#about">About Us</a>
-    <a href="#contact">Contact Us</a>
-  </div>
+  <!-- HEADER & STICKY NAV -->
+  <header class="sticky top-0 z-50 shadow-2xl backdrop-blur-sm bg-secondary-dark/95 border-b border-primary-gold/30">
+    <nav class="text-white py-4 px-6 md:px-12 flex justify-between items-center max-w-7xl mx-auto">
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-white hover:text-primary-gold transition duration-300 p-2 rounded-md focus:outline-none" aria-label="Toggle navigation">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+      </button>
 
-  <!-- Hero Banner -->
-  <section class="products-hero">
-    <div>
-      <h1>Discover Our Signature Collections</h1>
-      <p>Scroll through our world of luxury fragrances and cosmetics.</p>
+      <!-- Logo -->
+      <a href="main.html" class="whitespace-nowrap text-2xl md:text-3xl font-luxury font-bold tracking-widest mx-auto md:mx-0 order-2 md:order-1 hover:text-primary-gold transition duration-300">
+        Kat La Parfuma
+      </a>
+
+      <!-- Navigation Links (Desktop) -->
+      <div class="hidden md:flex items-center gap-8 order-2">
+        <a href="main.html" class="group relative text-sm uppercase tracking-wide font-medium hover:text-primary-gold transition duration-300">
+          Home
+          <span class="absolute left-0 bottom-[-5px] w-full h-[1px] bg-primary-gold origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"></span>
+        </a>
+
+        <!-- Shop Dropdown -->
+        <div class="relative inline-block shop-collection-container">
+          <button class="flex items-center space-x-1 text-sm uppercase tracking-wide font-medium text-primary-gold transition duration-300 focus:outline-none border-b-2 border-primary-gold pb-1">
+            Shop Collection
+            <svg class="h-4 w-4 ml-1 transform shop-arrow-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+          </button>
+          <div class="shop-dropdown-content absolute w-56 mt-4 bg-white rounded-xl shadow-2xl overflow-hidden z-20 border border-gray-100 right-0">
+            <a href="products.html" class="block px-4 py-3 text-dark-gray hover:bg-soft-cream hover:text-primary-gold transition duration-200 text-sm font-semibold">Shop All Products</a>
+            <div class="border-t border-gray-200"></div>
+            <div class="px-4 py-2 text-xs text-gray-400 uppercase tracking-wider bg-gray-50">Our Brands</div>
+            <a href="arthurford.html" class="block px-4 py-3 text-dark-gray hover:bg-soft-cream hover:text-primary-gold transition duration-200 text-sm flex items-center">
+              <span class="w-2 h-2 bg-primary-gold rounded-full mr-2"></span>Arthur Ford
+            </a>
+            <a href="inuka.html" class="block px-4 py-3 text-dark-gray hover:bg-soft-cream hover:text-primary-gold transition duration-200 text-sm flex items-center">
+              <span class="w-2 h-2 bg-primary-gold rounded-full mr-2"></span>INUKA
+            </a>
+            <div class="border-t border-gray-200"></div>
+            <div class="px-4 py-2 text-xs text-gray-400 uppercase tracking-wider bg-gray-50">Categories</div>
+            <a href="perfumes.html" class="block px-4 py-2 text-dark-gray hover:bg-soft-cream hover:text-primary-gold transition duration-200 text-sm">Perfumes & Fragrance</a>
+            <a href="lotions.html" class="block px-4 py-2 text-dark-gray hover:bg-soft-cream hover:text-primary-gold transition duration-200 text-sm">Body Lotions & Care</a>
+            <a href="specials.html" class="block px-4 py-2 text-red-600 hover:bg-red-50 font-semibold transition duration-200 text-sm">Special Offers 🔥</a>
+          </div>
+        </div>
+
+        <a href="main.html#about-us" class="group relative text-sm uppercase tracking-wide font-medium hover:text-primary-gold transition duration-300">
+          About Us
+          <span class="absolute left-0 bottom-[-5px] w-full h-[1px] bg-primary-gold origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"></span>
+        </a>
+        <a href="main.html#contact-us" class="group relative text-sm uppercase tracking-wide font-medium hover:text-primary-gold transition duration-300">
+          Contact
+          <span class="absolute left-0 bottom-[-5px] w-full h-[1px] bg-primary-gold origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"></span>
+        </a>
+      </div>
+
+      <!-- Icons -->
+      <div class="flex items-center gap-4 order-3 text-xl">
+        <a href="admin-login.html" class="hidden md:flex items-center gap-2 px-4 py-2 bg-primary-gold/20 border border-primary-gold/50 rounded-full text-sm text-primary-gold hover:bg-primary-gold hover:text-secondary-dark transition duration-300" title="Admin Stock System">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          <span class="text-xs font-semibold uppercase tracking-wider">Admin</span>
+        </a>
+        <a href="main.html#contact-us" class="relative text-white hover:text-primary-gold transition duration-300" aria-label="Shopping Cart">
+          <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="absolute top-[-8px] right-[-8px] bg-primary-gold text-secondary-dark text-xs font-bold w-4 h-4 flex items-center justify-center rounded-full ring-2 ring-secondary-dark">3</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <nav id="mobile-menu" class="md:hidden hidden flex-col bg-secondary-dark/95 border-t border-primary-gold/30 py-2">
+      <a href="products.html" class="px-6 py-3 text-white hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 uppercase tracking-wide text-sm">Shop All</a>
+      <div class="px-6 py-2 text-xs text-gray-400 uppercase tracking-wider bg-gray-800">Our Brands</div>
+      <a href="arthurford.html" class="px-6 py-3 text-white hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 text-sm pl-10">Arthur Ford</a>
+      <a href="inuka.html" class="px-6 py-3 text-white hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 text-sm pl-10">INUKA</a>
+      <div class="px-6 py-2 text-xs text-gray-400 uppercase tracking-wider bg-gray-800">Categories</div>
+      <a href="perfumes.html" class="px-6 py-3 text-white hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 text-sm pl-10">Perfumes</a>
+      <a href="lotions.html" class="px-6 py-3 text-white hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 text-sm pl-10">Body Care</a>
+      <a href="specials.html" class="px-6 py-3 text-red-400 hover:bg-red-900/30 transition duration-300 border-b border-gray-800 uppercase tracking-wide text-sm">Special Offers 🔥</a>
+      <a href="main.html#about-us" class="px-6 py-3 text-white hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 uppercase tracking-wide text-sm">About Us</a>
+      <a href="main.html#contact-us" class="px-6 py-3 text-white hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 uppercase tracking-wide text-sm">Contact</a>
+      <a href="admin-login.html" class="px-6 py-3 text-primary-gold hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 uppercase tracking-wide text-sm font-semibold">🔐 Admin Sign In</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="relative h-[50vh] flex items-center justify-center text-center overflow-hidden">
+      <video autoplay muted loop playsinline class="hero-video">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-beautiful-perfume-bottle-on-a-table-29777-large.mp4" type="video/mp4">
+      </video>
+      <div class="video-overlay-gradient absolute inset-0 z-10"></div>
+      <div class="relative z-20 p-8 md:p-12 max-w-3xl mx-4">
+        <h1 class="text-4xl md:text-6xl font-luxury font-bold text-white mb-4">Our Complete Collection</h1>
+        <p class="text-lg md:text-xl font-light text-white/90 italic">Discover luxury fragrances, skincare, and beauty essentials</p>
+      </div>
+    </section>
+
+    <!-- SEARCH SECTION -->
+    <section class="py-8 px-4 bg-white border-b border-gray-200">
+      <div class="max-w-4xl mx-auto">
+        <div class="relative">
+          <input type="text" id="searchBar" placeholder="Search products..." 
+            class="w-full py-4 pl-6 pr-14 rounded-full border-2 border-gray-200 focus:border-primary-gold focus:outline-none transition duration-300 text-lg">
+          <svg class="absolute right-6 top-1/2 transform -translate-y-1/2 h-6 w-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS SECTIONS -->
+    
+    <!-- Perfumes Section -->
+    <section id="perfumes" class="py-16 px-4 bg-soft-cream">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-3xl md:text-4xl font-luxury font-bold text-secondary-dark">Fine Fragrances</h2>
+          <a href="perfumes.html" class="text-primary-gold font-semibold hover:underline flex items-center">
+            View All 
+            <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </div>
+        <div class="scroll-grid flex overflow-x-auto gap-6 pb-4">
+          <div class="scroll-item flex-none w-72 bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x400/1C1C1C/A37F38?text=Black+Orchid" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Black Orchid</h3>
+              <p class="text-gray-500 text-sm mb-3">Rich, dark, intoxicating blend</p>
+              <span class="text-2xl font-bold text-primary-gold">R1,200</span>
+            </div>
+          </div>
+          <div class="scroll-item flex-none w-72 bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x400/2980b9/A37F38?text=Versace+Eros" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Versace Eros</h3>
+              <p class="text-gray-500 text-sm mb-3">Fresh, magnetic, woody scent</p>
+              <span class="text-2xl font-bold text-primary-gold">R1,100</span>
+            </div>
+          </div>
+          <div class="scroll-item flex-none w-72 bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x400/d81b60/A37F38?text=Good+Girl" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Good Girl</h3>
+              <p class="text-gray-500 text-sm mb-3">Seductive jasmine & cocoa</p>
+              <span class="text-2xl font-bold text-primary-gold">R1,250</span>
+            </div>
+          </div>
+          <div class="scroll-item flex-none w-72 bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x400/808080/A37F38?text=Sauvage+Dior" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Sauvage Dior</h3>
+              <p class="text-gray-500 text-sm mb-3">Raw, noble, powerful</p>
+              <span class="text-2xl font-bold text-primary-gold">R1,350</span>
+            </div>
+          </div>
+          <div class="scroll-item flex-none w-72 bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x400/e6e6fa/A37F38?text=YSL+Libre" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">YSL Libre</h3>
+              <p class="text-gray-500 text-sm mb-3">Scent of freedom</p>
+              <span class="text-2xl font-bold text-primary-gold">R1,200</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lotions Section -->
+    <section id="lotions" class="py-16 px-4 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-3xl md:text-4xl font-luxury font-bold text-secondary-dark">Body Care & Lotions</h2>
+          <a href="lotions.html" class="text-primary-gold font-semibold hover:underline flex items-center">
+            View All 
+            <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </div>
+        <div class="scroll-grid flex overflow-x-auto gap-6 pb-4">
+          <div class="scroll-item flex-none w-72 bg-soft-cream rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x400/FFF8DC/A37F38?text=Vanilla+Lotion" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Vanilla Kiss</h3>
+              <p class="text-gray-500 text-sm mb-3">Rich, creamy texture</p>
+              <span class="text-2xl font-bold text-primary-gold">R250</span>
+            </div>
+          </div>
+          <div class="scroll-item flex-none w-72 bg-soft-cream rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x400/90B3D6/A37F38?text=Body+Butter" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Ocean Breeze</h3>
+              <p class="text-gray-500 text-sm mb-3">Intense hydration butter</p>
+              <span class="text-2xl font-bold text-primary-gold">R280</span>
+            </div>
+          </div>
+          <div class="scroll-item flex-none w-72 bg-soft-cream rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x400/8B4513/A37F38?text=Shea+Cocoa" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Shea & Cocoa</h3>
+              <p class="text-gray-500 text-sm mb-3">Ultimate dry skin remedy</p>
+              <span class="text-2xl font-bold text-primary-gold">R300</span>
+            </div>
+          </div>
+          <div class="scroll-item flex-none w-72 bg-soft-cream rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x400/E3A2B5/A37F38?text=Rose+Lotion" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Rose Glow</h3>
+              <p class="text-gray-500 text-sm mb-3">Light daily lotion with shimmer</p>
+              <span class="text-2xl font-bold text-primary-gold">R270</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lipsticks Section -->
+    <section id="lipsticks" class="py-16 px-4 bg-soft-cream">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-3xl md:text-4xl font-luxury font-bold text-secondary-dark">Beauty & Lipsticks</h2>
+          <a href="lipsticks.html" class="text-primary-gold font-semibold hover:underline flex items-center">
+            View All 
+            <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </div>
+        <div class="scroll-grid flex overflow-x-auto gap-6 pb-4">
+          <div class="scroll-item flex-none w-72 bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x250/A52A2A/FFFFFF?text=Crimson+Red" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Crimson Red</h3>
+              <p class="text-gray-500 text-sm mb-2">Velvet Matte Finish</p>
+              <span class="text-2xl font-bold text-primary-gold">R180</span>
+            </div>
+          </div>
+          <div class="scroll-item flex-none w-72 bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x250/E0B0FF/333333?text=Nude+Rose" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Nude Rose</h3>
+              <p class="text-gray-500 text-sm mb-2">Silky Satin Finish</p>
+              <span class="text-2xl font-bold text-primary-gold">R175</span>
+            </div>
+          </div>
+          <div class="scroll-item flex-none w-72 bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x250/800080/FFFFFF?text=Midnight+Berry" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Midnight Berry</h3>
+              <p class="text-gray-500 text-sm mb-2">Glossy Tint Finish</p>
+              <span class="text-2xl font-bold text-primary-gold">R150</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diffusers Section -->
+    <section id="diffusers" class="py-16 px-4 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-3xl md:text-4xl font-luxury font-bold text-secondary-dark">Home & Room Scents</h2>
+          <a href="diffussers.html" class="text-primary-gold font-semibold hover:underline flex items-center">
+            View All 
+            <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </div>
+        <div class="scroll-grid flex overflow-x-auto gap-6 pb-4">
+          <div class="scroll-item flex-none w-72 bg-soft-cream rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x250/F8F8F8/5A7D6C?text=ZenMist" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">ZenMist Ultrasonic</h3>
+              <p class="text-gray-500 text-sm mb-2">Electric Diffuser</p>
+              <span class="text-2xl font-bold text-primary-gold">R450</span>
+            </div>
+          </div>
+          <div class="scroll-item flex-none w-72 bg-soft-cream rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x250/D0D8CF/3A5043?text=Reed+Diffuser" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Coastal Serenity</h3>
+              <p class="text-gray-500 text-sm mb-2">Luxury Reed Diffuser</p>
+              <span class="text-2xl font-bold text-primary-gold">R320</span>
+            </div>
+          </div>
+          <div class="scroll-item flex-none w-72 bg-soft-cream rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x250/C0C0C0/333333?text=Stone+Diffuser" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Basalt Stone</h3>
+              <p class="text-gray-500 text-sm mb-2">Waterless & Ceramic</p>
+              <span class="text-2xl font-bold text-primary-gold">R210</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roll-Ons Section -->
+    <section id="rollons" class="py-16 px-4 bg-soft-cream">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-3xl md:text-4xl font-luxury font-bold text-secondary-dark">Roll-Ons & Travel</h2>
+          <a href="rollons.html" class="text-primary-gold font-semibold hover:underline flex items-center">
+            View All 
+            <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </div>
+        <div class="scroll-grid flex overflow-x-auto gap-6 pb-4">
+          <div class="scroll-item flex-none w-72 bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x400/2c3e50/A37F38?text=Power+Scent" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Power Scent</h3>
+              <p class="text-gray-500 text-sm mb-2">24h Protection - Men</p>
+              <span class="text-2xl font-bold text-primary-gold">R85</span>
+            </div>
+          </div>
+          <div class="scroll-item flex-none w-72 bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x400/E3A2B5/A37F38?text=Floral+Whisper" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Floral Whisper</h3>
+              <p class="text-gray-500 text-sm mb-2">Invisible - Women</p>
+              <span class="text-2xl font-bold text-primary-gold">R80</span>
+            </div>
+          </div>
+          <div class="scroll-item flex-none w-72 bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x400/CCCCCC/A37F38?text=Clinical" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Clinical Strength</h3>
+              <p class="text-gray-500 text-sm mb-2">Unscented</p>
+              <span class="text-2xl font-bold text-primary-gold">R110</span>
+            </div>
+          </div>
+          <div class="scroll-item flex-none w-72 bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300">
+            <div class="h-64 overflow-hidden">
+              <img src="https://placehold.co/400x400/32CD32/A37F38?text=Cooling+Mint" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Cooling Mint</h3>
+              <p class="text-gray-500 text-sm mb-2">Active Formula</p>
+              <span class="text-2xl font-bold text-primary-gold">R90</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section id="specials" class="py-16 px-4 bg-gradient-to-br from-primary-gold/10 to-primary-gold/5">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-luxury font-bold text-secondary-dark">Special Offers</h2>
+            <p class="text-red-600 font-semibold mt-1">Limited time deals!</p>
+          </div>
+          <a href="specials.html" class="text-primary-gold font-semibold hover:underline flex items-center">
+            View All 
+            <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-red-500/30 group hover:shadow-2xl transition duration-300">
+            <div class="bg-red-600 text-white text-center py-2 font-bold uppercase tracking-wider text-sm">20% OFF</div>
+            <div class="h-56 overflow-hidden">
+              <img src="https://placehold.co/400x300/1C1C1C/FFFFFF?text=Perfume+Bundle" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">His & Hers Bundle</h3>
+              <p class="text-gray-500 text-sm mb-3">Two signature scents at a special price</p>
+              <div class="flex items-center gap-3">
+                <span class="text-2xl font-bold text-primary-gold">R1,900</span>
+                <span class="text-lg text-gray-400 line-through">R2,400</span>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-red-500/30 group hover:shadow-2xl transition duration-300">
+            <div class="bg-red-600 text-white text-center py-2 font-bold uppercase tracking-wider text-sm">BUY 2 GET 1</div>
+            <div class="h-56 overflow-hidden">
+              <img src="https://placehold.co/400x300/FFF8DC/A37F38?text=Lotion+Set" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Body Care Trio</h3>
+              <p class="text-gray-500 text-sm mb-3">Mix & match any three lotions</p>
+              <div class="flex items-center gap-3">
+                <span class="text-2xl font-bold text-primary-gold">R500</span>
+                <span class="text-lg text-gray-400 line-through">R750</span>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-red-500/30 group hover:shadow-2xl transition duration-300">
+            <div class="bg-red-600 text-white text-center py-2 font-bold uppercase tracking-wider text-sm">FREE SHIPPING</div>
+            <div class="h-56 overflow-hidden">
+              <img src="https://placehold.co/400x300/D0D8CF/3A5043?text=Home+Bundle" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-secondary-dark mb-1">Complete Home Set</h3>
+              <p class="text-gray-500 text-sm mb-3">Diffuser + 3 refill oils</p>
+              <div class="flex items-center gap-3">
+                <span class="text-2xl font-bold text-primary-gold">R550</span>
+                <span class="text-lg text-gray-400 line-through">R680</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-secondary-dark text-gray-400 py-10 px-4 border-t border-primary-gold/30">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div>
+          <h3 class="text-white text-xl font-luxury font-bold mb-4">Kat La Parfuma</h3>
+          <p class="text-sm leading-relaxed">Curated luxury fragrances and beauty essentials, accessible to all. Based in Modimolle, Limpopo.</p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="main.html" class="hover:text-primary-gold transition duration-300">Home</a></li>
+            <li><a href="products.html" class="hover:text-primary-gold transition duration-300">All Products</a></li>
+            <li><a href="main.html#about-us" class="hover:text-primary-gold transition duration-300">About Us</a></li>
+            <li><a href="main.html#contact-us" class="hover:text-primary-gold transition duration-300">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">Contact Us</h4>
+          <ul class="space-y-2 text-sm">
+            <li>📍 Modimolle, Limpopo, South Africa</li>
+            <li>📞 <a href="tel:+27711234567" class="hover:text-primary-gold transition duration-300">071-123-4567</a></li>
+            <li>📧 <a href="mailto:info@katlegofragrance.co.za" class="hover:text-primary-gold transition duration-300">info@katlegofragrance.co.za</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 pt-6 flex flex-col md:flex-row justify-between items-center text-sm">
+        <p>&copy; 2025 Kat La Parfuma. All rights reserved.</p>
+        <div class="flex space-x-4 mt-4 md:mt-0">
+          <a href="#" class="hover:text-primary-gold transition duration-300">Privacy Policy</a>
+          <a href="#" class="hover:text-primary-gold transition duration-300">Terms of Service</a>
+        </div>
+      </div>
     </div>
-  </section>
-
-  <!-- Search -->
-  <div class="product-controls">
-    <input type="text" id="searchBar" placeholder="Search your favorite fragrance...">
-  </div>
-
-  <!-- Perfumes -->
-  <section class="product-section" id="perfumes">
-    <h2>Perfumes</h2>
-    <div class="scroll-grid">
-      <div class="scroll-item"><img src="Restored/perfume1.jpg"><h3>Versace Eros</h3><p>Mint & tonka bean confidence.</p></div>
-      <div class="scroll-item"><img src="Restored/perfume2.jpg"><h3>Dior Sauvage</h3><p>Amber & bergamot blend.</p></div>
-      <div class="scroll-item"><img src="Restored/perfume3.jpg"><h3>YSL Black Opium</h3><p>Vanilla coffee luxury.</p></div>
-      <div class="scroll-item"><img src="Restored/perfume4.jpg"><h3>Tom Ford Oud Wood</h3><p>Smoky oud & sandalwood.</p></div>
-      <div class="scroll-item"><img src="Restored/perfume5.jpg"><h3>Bleu de Chanel</h3><p>Citrus woody elegance.</p></div>
-      <div class="scroll-item"><img src="Restored/perfume6.jpg"><h3>Creed Aventus</h3><p>Pineapple & musk power.</p></div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- Lotions -->
-  <section class="product-section" id="lotions">
-    <h2>Lotions</h2>
-    <div class="scroll-grid">
-      <div class="scroll-item"><img src="Restored/lotion1.jpg"><h3>Shea Butter Lotion</h3><p>Deep moisture & glow.</p></div>
-      <div class="scroll-item"><img src="Restored/lotion2.jpg"><h3>Lavender Calm</h3><p>Relaxing floral scent.</p></div>
-      <div class="scroll-item"><img src="Restored/lotion3.jpg"><h3>Vanilla Bliss</h3><p>Sweet comfort feel.</p></div>
-      <div class="scroll-item"><img src="Restored/lotion4.jpg"><h3>Ocean Mist</h3><p>Cool marine freshness.</p></div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- Lipsticks -->
-  <section class="product-section" id="lipsticks">
-    <h2>Lipsticks</h2>
-    <div class="scroll-grid">
-      <div class="scroll-item"><img src="Restored/lip1.jpg"><h3>Classic Red</h3><p>Bold, timeless look.</p></div>
-      <div class="scroll-item"><img src="Restored/lip2.jpg"><h3>Soft Nude</h3><p>Natural everyday shade.</p></div>
-      <div class="scroll-item"><img src="Restored/lip3.jpg"><h3>Berry Kiss</h3><p>Vibrant, confident tone.</p></div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- Room Diffusers -->
-  <section class="product-section" id="diffusers">
-    <h2>Room Diffusers</h2>
-    <div class="scroll-grid">
-      <div class="scroll-item"><img src="Restored/diffuser1.jpg"><h3>Rose Harmony</h3><p>Soft floral scent.</p></div>
-      <div class="scroll-item"><img src="Restored/diffuser2.jpg"><h3>Vanilla Dreams</h3><p>Warm cozy notes.</p></div>
-      <div class="scroll-item"><img src="Restored/diffuser3.jpg"><h3>Citrus Energy</h3><p>Fresh uplifting aroma.</p></div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- Roll-Ons -->
-  <section class="product-section" id="rollons">
-    <h2>Roll-Ons</h2>
-    <div class="scroll-grid">
-      <div class="scroll-item"><img src="Restored/rollon1.jpg"><h3>Fresh Breeze</h3><p>Cool daily freshness.</p></div>
-      <div class="scroll-item"><img src="Restored/rollon2.jpg"><h3>Sweet Amber</h3><p>Delicate warm tones.</p></div>
-      <div class="scroll-item"><img src="Restored/rollon3.jpg"><h3>Pure Cotton</h3><p>Soft & clean scent.</p></div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- Specials -->
-  <section class="product-section" id="specials">
-    <h2>Special Offers</h2>
-    <div class="scroll-grid">
-      <div class="scroll-item"><img src="Restored/special1.jpg"><h3>Combo Deals</h3><p>Mix & match luxury sets.</p></div>
-      <div class="scroll-item"><img src="Restored/special2.jpg"><h3>Limited Editions</h3><p>Exclusive seasonal scents.</p></div>
-    </div>
-  </section>
-
-  <footer>
-    <p>&copy; 2025 Katlego Fragrances. All rights reserved.</p>
   </footer>
 
+  <!-- Mobile Menu Toggle -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // Simple search functionality
+      const searchBar = document.getElementById('searchBar');
+      if (searchBar) {
+        searchBar.addEventListener('input', (e) => {
+          const term = e.target.value.toLowerCase();
+          const items = document.querySelectorAll('.scroll-item');
+          
+          items.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            if (text.includes(term)) {
+              item.style.opacity = '1';
+              item.style.display = 'block';
+            } else {
+              item.style.opacity = '0.3';
+            }
+          });
+        });
+      }
+    });
+  </script>
 </body>
 </html>

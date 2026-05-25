@@ -6,8 +6,8 @@
   <title>Roll-Ons & Deodorants | Kat La Parfuma</title>
   <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Inter Font (A modern, clean font) -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Load Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* Custom CSS for Video Hero and Font */
     body {
@@ -29,6 +29,29 @@
     .logo-video:hover .hero-video {
         transform: scale(1.03);
     }
+    .font-luxury {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Dropdown styles */
+    .shop-dropdown-content {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 250ms ease-out, transform 250ms ease-out;
+      transform: translateY(10px);
+      pointer-events: none;
+    }
+    .shop-collection-container:hover .shop-dropdown-content {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .shop-arrow-icon {
+      transition: transform 250ms ease-out;
+    }
+    .shop-collection-container:hover .shop-arrow-icon {
+      transform: rotate(180deg);
+    }
   </style>
   <script>
     tailwind.config = {
@@ -47,35 +70,87 @@
 <body class="text-gray-800">
 
   <!-- HEADER & STICKY NAV -->
-  <header class="sticky top-0 z-50 shadow-md">
-    <!-- Desktop Navbar -->
-    <nav class="bg-secondary-dark text-white py-4 px-4 md:px-12 flex justify-between items-center">
+  <header class="sticky top-0 z-50 shadow-2xl backdrop-blur-sm bg-secondary-dark/95 border-b border-primary-gold/30">
+    <nav class="text-white py-4 px-6 md:px-12 flex justify-between items-center max-w-7xl mx-auto">
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-white hover:text-primary-gold transition duration-300 p-2 rounded-md focus:outline-none" aria-label="Toggle navigation">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+      </button>
+
       <!-- Logo -->
-      <a href="index.html" class="text-3xl font-extrabold tracking-tight text-primary-gold">
+      <a href="main.html" class="whitespace-nowrap text-2xl md:text-3xl font-luxury font-bold tracking-widest mx-auto md:mx-0 order-2 md:order-1 hover:text-primary-gold transition duration-300">
         Kat La Parfuma
       </a>
-      
-      <!-- Desktop Links -->
-      <ul class="hidden md:flex space-x-8 text-lg font-medium">
-        <li><a href="index.html" class="hover:text-primary-gold transition duration-300">Home</a></li>
-        <li><a href="perfumes.html" class="hover:text-primary-gold transition duration-300">Perfumes</a></li>
-        <li><a href="lotions.html" class="hover:text-primary-gold transition duration-300">Lotions</a></li>
-        <li><a href="rollons.html" class="text-primary-gold border-b-2 border-primary-gold pb-1">Roll-Ons</a></li>
-      </ul>
-      
-      <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden text-white p-2 rounded-md hover:bg-gray-700 focus:outline-none">
-        <!-- Icon: Hamburger Menu -->
-        <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-      </button>
+
+      <!-- Navigation Links (Desktop) -->
+      <div class="hidden md:flex items-center gap-8 order-2">
+        <a href="main.html" class="group relative text-sm uppercase tracking-wide font-medium hover:text-primary-gold transition duration-300">
+          Home
+          <span class="absolute left-0 bottom-[-5px] w-full h-[1px] bg-primary-gold origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"></span>
+        </a>
+
+        <!-- Shop Dropdown -->
+        <div class="relative inline-block shop-collection-container">
+          <button class="flex items-center space-x-1 text-sm uppercase tracking-wide font-medium text-primary-gold transition duration-300 focus:outline-none border-b-2 border-primary-gold pb-1">
+            Shop Collection
+            <svg class="h-4 w-4 ml-1 transform shop-arrow-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+          </button>
+          <div class="shop-dropdown-content absolute w-56 mt-4 bg-white rounded-xl shadow-2xl overflow-hidden z-20 border border-gray-100 right-0">
+            <a href="products.html" class="block px-4 py-3 text-dark-gray hover:bg-soft-cream hover:text-primary-gold transition duration-200 text-sm font-semibold">Shop All Products</a>
+            <div class="border-t border-gray-200"></div>
+            <div class="px-4 py-2 text-xs text-gray-400 uppercase tracking-wider bg-gray-50">Our Brands</div>
+            <a href="arthurford.html" class="block px-4 py-3 text-dark-gray hover:bg-soft-cream hover:text-primary-gold transition duration-200 text-sm flex items-center">
+              <span class="w-2 h-2 bg-primary-gold rounded-full mr-2"></span>Arthur Ford
+            </a>
+            <a href="inuka.html" class="block px-4 py-3 text-dark-gray hover:bg-soft-cream hover:text-primary-gold transition duration-200 text-sm flex items-center">
+              <span class="w-2 h-2 bg-primary-gold rounded-full mr-2"></span>INUKA
+            </a>
+            <div class="border-t border-gray-200"></div>
+            <div class="px-4 py-2 text-xs text-gray-400 uppercase tracking-wider bg-gray-50">Categories</div>
+            <a href="perfumes.html" class="block px-4 py-2 text-dark-gray hover:bg-soft-cream hover:text-primary-gold transition duration-200 text-sm">Perfumes & Fragrance</a>
+            <a href="lotions.html" class="block px-4 py-2 text-dark-gray hover:bg-soft-cream hover:text-primary-gold transition duration-200 text-sm">Body Lotions & Care</a>
+            <a href="specials.html" class="block px-4 py-2 text-red-600 hover:bg-red-50 font-semibold transition duration-200 text-sm">Special Offers 🔥</a>
+          </div>
+        </div>
+
+        <a href="main.html#about-us" class="group relative text-sm uppercase tracking-wide font-medium hover:text-primary-gold transition duration-300">
+          About Us
+          <span class="absolute left-0 bottom-[-5px] w-full h-[1px] bg-primary-gold origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"></span>
+        </a>
+        <a href="main.html#contact-us" class="group relative text-sm uppercase tracking-wide font-medium hover:text-primary-gold transition duration-300">
+          Contact
+          <span class="absolute left-0 bottom-[-5px] w-full h-[1px] bg-primary-gold origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"></span>
+        </a>
+      </div>
+
+      <!-- Icons -->
+      <div class="flex items-center gap-4 order-3 text-xl">
+        <a href="admin-login.html" class="hidden md:flex items-center gap-2 px-4 py-2 bg-primary-gold/20 border border-primary-gold/50 rounded-full text-sm text-primary-gold hover:bg-primary-gold hover:text-secondary-dark transition duration-300" title="Admin Stock System">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          <span class="text-xs font-semibold uppercase tracking-wider">Admin</span>
+        </a>
+        <a href="main.html#contact-us" class="relative text-white hover:text-primary-gold transition duration-300" aria-label="Shopping Cart">
+          <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="absolute top-[-8px] right-[-8px] bg-primary-gold text-secondary-dark text-xs font-bold w-4 h-4 flex items-center justify-center rounded-full ring-2 ring-secondary-dark">3</span>
+        </a>
+      </div>
     </nav>
 
-    <!-- Mobile Menu Content (Hidden by default) -->
-    <nav id="mobile-menu" class="md:hidden hidden flex-col bg-white border-b border-gray-200 py-2">
-        <a href="index.html" class="px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary-gold transition duration-300 border-t border-gray-100">Home</a>
-        <a href="perfumes.html" class="px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary-gold transition duration-300 border-t border-gray-100">Perfumes</a>
-        <a href="lotions.html" class="px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary-gold transition duration-300 border-t border-gray-100">Lotions</a>
-        <a href="rollons.html" class="px-4 py-2 text-primary-gold font-semibold bg-gray-50 transition duration-300 border-t border-gray-100">Roll-Ons</a>
+    <!-- Mobile Menu -->
+    <nav id="mobile-menu" class="md:hidden hidden flex-col bg-secondary-dark/95 border-t border-primary-gold/30 py-2">
+      <a href="products.html" class="px-6 py-3 text-white hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 uppercase tracking-wide text-sm">Shop All</a>
+      <div class="px-6 py-2 text-xs text-gray-400 uppercase tracking-wider bg-gray-800">Our Brands</div>
+      <a href="arthurford.html" class="px-6 py-3 text-white hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 text-sm pl-10">Arthur Ford</a>
+      <a href="inuka.html" class="px-6 py-3 text-white hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 text-sm pl-10">INUKA</a>
+      <div class="px-6 py-2 text-xs text-gray-400 uppercase tracking-wider bg-gray-800">Categories</div>
+      <a href="perfumes.html" class="px-6 py-3 text-white hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 text-sm pl-10">Perfumes</a>
+      <a href="lotions.html" class="px-6 py-3 text-white hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 text-sm pl-10">Body Care</a>
+      <a href="specials.html" class="px-6 py-3 text-red-400 hover:bg-red-900/30 transition duration-300 border-b border-gray-800 uppercase tracking-wide text-sm">Special Offers 🔥</a>
+      <a href="main.html#about-us" class="px-6 py-3 text-white hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 uppercase tracking-wide text-sm">About Us</a>
+      <a href="main.html#contact-us" class="px-6 py-3 text-white hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 uppercase tracking-wide text-sm">Contact</a>
+      <a href="admin-login.html" class="px-6 py-3 text-primary-gold hover:bg-primary-gold hover:text-secondary-dark transition duration-300 border-b border-gray-800 uppercase tracking-wide text-sm font-semibold">🔐 Admin Sign In</a>
     </nav>
   </header>
 
@@ -184,12 +259,38 @@
   </main>
 
   <!-- FOOTER -->
-  <footer id="contact" class="bg-secondary-dark text-gray-400 text-center py-6 px-4">
-    <p class="text-sm">&copy; 2025 Kat La Parfuma | All Rights Reserved. Located in Modimolle, Limpopo.</p>
-    <div class="mt-2 text-xs">
-        Contact us: 
-        <a href="tel:+27711234567" class="hover:text-primary-gold mx-1">071-123-4567</a> | 
-        <a href="mailto:info@katlegofragrance.co.za" class="hover:text-primary-gold mx-1">info@katlegofragrance.co.za</a>
+  <footer class="bg-secondary-dark text-gray-400 py-10 px-4 border-t border-primary-gold/30">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div>
+          <h3 class="text-white text-xl font-luxury font-bold mb-4">Kat La Parfuma</h3>
+          <p class="text-sm leading-relaxed">Curated luxury fragrances and beauty essentials, accessible to all. Based in Modimolle, Limpopo.</p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="main.html" class="hover:text-primary-gold transition duration-300">Home</a></li>
+            <li><a href="products.html" class="hover:text-primary-gold transition duration-300">All Products</a></li>
+            <li><a href="main.html#about-us" class="hover:text-primary-gold transition duration-300">About Us</a></li>
+            <li><a href="main.html#contact-us" class="hover:text-primary-gold transition duration-300">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">Contact Us</h4>
+          <ul class="space-y-2 text-sm">
+            <li>📍 Modimolle, Limpopo, South Africa</li>
+            <li>📞 <a href="tel:+27711234567" class="hover:text-primary-gold transition duration-300">071-123-4567</a></li>
+            <li>📧 <a href="mailto:info@katlegofragrance.co.za" class="hover:text-primary-gold transition duration-300">info@katlegofragrance.co.za</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 pt-6 flex flex-col md:flex-row justify-between items-center text-sm">
+        <p>&copy; 2025 Kat La Parfuma. All rights reserved.</p>
+        <div class="flex space-x-4 mt-4 md:mt-0">
+          <a href="#" class="hover:text-primary-gold transition duration-300">Privacy Policy</a>
+          <a href="#" class="hover:text-primary-gold transition duration-300">Terms of Service</a>
+        </div>
+      </div>
     </div>
   </footer>
 
