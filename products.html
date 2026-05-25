@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Products | Katlego Fragrances</title>
+  <link rel="stylesheet" href="main.css">
+  <style>
+    /* --- Local Additions (for scroll design) --- */
+    .products-hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url("Restored/productsBanner.jpg") center/cover no-repeat;
+      height: 45vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      border-radius: 0 0 25px 25px;
+    }
+
+    .products-hero h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+    }
+
+    .product-section {
+      padding: 60px 20px;
+      background: #f9f9f9;
+    }
+
+    .product-section h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: #111;
+      margin-bottom: 20px;
+    }
+
+    .product-controls {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .product-controls input {
+      padding: 10px 20px;
+      width: 300px;
+      max-width: 90%;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .product-controls input:focus {
+      border-color: #b8860b;
+      box-shadow: 0 0 6px rgba(184,134,11,0.3);
+    }
+
+    .scroll-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: 20px;
+      padding: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: #b8860b #eee;
+    }
+
+    .scroll-grid::-webkit-scrollbar {
+      height: 10px;
+    }
+
+    .scroll-grid::-webkit-scrollbar-thumb {
+      background-color: #b8860b;
+      border-radius: 10px;
+    }
+
+    .scroll-grid::-webkit-scrollbar-track {
+      background: #eee;
+    }
+
+    .scroll-item {
+      flex: 0 0 250px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .scroll-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .scroll-item img {
+      width: 100%;
+      height: 250px;
+      border-radius: 15px 15px 0 0;
+      object-fit: cover;
+    }
+
+    .scroll-item h3 {
+      color: #b8860b;
+      font-size: 1.1rem;
+      margin-top: 10px;
+    }
+
+    .scroll-item p {
+      padding: 0 10px 15px;
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    .section-divider {
+      border-top: 2px solid #ddd;
+      margin: 50px auto;
+      width: 80%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Menu -->
+  <div class="top-menu">
+    <a href="main.html">Home</a>
+    <a href="products.html" class="active">All Products</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact Us</a>
+  </div>
+
+  <!-- Hero Banner -->
+  <section class="products-hero">
+    <div>
+      <h1>Discover Our Signature Collections</h1>
+      <p>Scroll through our world of luxury fragrances and cosmetics.</p>
+    </div>
+  </section>
+
+  <!-- Search -->
+  <div class="product-controls">
+    <input type="text" id="searchBar" placeholder="Search your favorite fragrance...">
+  </div>
+
+  <!-- Perfumes -->
+  <section class="product-section" id="perfumes">
+    <h2>Perfumes</h2>
+    <div class="scroll-grid">
+      <div class="scroll-item"><img src="Restored/perfume1.jpg"><h3>Versace Eros</h3><p>Mint & tonka bean confidence.</p></div>
+      <div class="scroll-item"><img src="Restored/perfume2.jpg"><h3>Dior Sauvage</h3><p>Amber & bergamot blend.</p></div>
+      <div class="scroll-item"><img src="Restored/perfume3.jpg"><h3>YSL Black Opium</h3><p>Vanilla coffee luxury.</p></div>
+      <div class="scroll-item"><img src="Restored/perfume4.jpg"><h3>Tom Ford Oud Wood</h3><p>Smoky oud & sandalwood.</p></div>
+      <div class="scroll-item"><img src="Restored/perfume5.jpg"><h3>Bleu de Chanel</h3><p>Citrus woody elegance.</p></div>
+      <div class="scroll-item"><img src="Restored/perfume6.jpg"><h3>Creed Aventus</h3><p>Pineapple & musk power.</p></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Lotions -->
+  <section class="product-section" id="lotions">
+    <h2>Lotions</h2>
+    <div class="scroll-grid">
+      <div class="scroll-item"><img src="Restored/lotion1.jpg"><h3>Shea Butter Lotion</h3><p>Deep moisture & glow.</p></div>
+      <div class="scroll-item"><img src="Restored/lotion2.jpg"><h3>Lavender Calm</h3><p>Relaxing floral scent.</p></div>
+      <div class="scroll-item"><img src="Restored/lotion3.jpg"><h3>Vanilla Bliss</h3><p>Sweet comfort feel.</p></div>
+      <div class="scroll-item"><img src="Restored/lotion4.jpg"><h3>Ocean Mist</h3><p>Cool marine freshness.</p></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Lipsticks -->
+  <section class="product-section" id="lipsticks">
+    <h2>Lipsticks</h2>
+    <div class="scroll-grid">
+      <div class="scroll-item"><img src="Restored/lip1.jpg"><h3>Classic Red</h3><p>Bold, timeless look.</p></div>
+      <div class="scroll-item"><img src="Restored/lip2.jpg"><h3>Soft Nude</h3><p>Natural everyday shade.</p></div>
+      <div class="scroll-item"><img src="Restored/lip3.jpg"><h3>Berry Kiss</h3><p>Vibrant, confident tone.</p></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Room Diffusers -->
+  <section class="product-section" id="diffusers">
+    <h2>Room Diffusers</h2>
+    <div class="scroll-grid">
+      <div class="scroll-item"><img src="Restored/diffuser1.jpg"><h3>Rose Harmony</h3><p>Soft floral scent.</p></div>
+      <div class="scroll-item"><img src="Restored/diffuser2.jpg"><h3>Vanilla Dreams</h3><p>Warm cozy notes.</p></div>
+      <div class="scroll-item"><img src="Restored/diffuser3.jpg"><h3>Citrus Energy</h3><p>Fresh uplifting aroma.</p></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Roll-Ons -->
+  <section class="product-section" id="rollons">
+    <h2>Roll-Ons</h2>
+    <div class="scroll-grid">
+      <div class="scroll-item"><img src="Restored/rollon1.jpg"><h3>Fresh Breeze</h3><p>Cool daily freshness.</p></div>
+      <div class="scroll-item"><img src="Restored/rollon2.jpg"><h3>Sweet Amber</h3><p>Delicate warm tones.</p></div>
+      <div class="scroll-item"><img src="Restored/rollon3.jpg"><h3>Pure Cotton</h3><p>Soft & clean scent.</p></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Specials -->
+  <section class="product-section" id="specials">
+    <h2>Special Offers</h2>
+    <div class="scroll-grid">
+      <div class="scroll-item"><img src="Restored/special1.jpg"><h3>Combo Deals</h3><p>Mix & match luxury sets.</p></div>
+      <div class="scroll-item"><img src="Restored/special2.jpg"><h3>Limited Editions</h3><p>Exclusive seasonal scents.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Katlego Fragrances. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

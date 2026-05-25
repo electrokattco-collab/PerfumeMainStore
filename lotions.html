@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lotions & Body Care | Kat La Parfuma</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font (A modern, clean font) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom CSS for Video Hero and Font */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8F8F8; /* soft-cream */
+    }
+    /* Define custom colors in Tailwind config */
+    .video-overlay-gradient {
+        /* Adjusted gradient for a slightly softer feel, suitable for skincare */
+        background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.6) 100%);
+    }
+    .hero-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      transition: transform 1s ease;
+    }
+    .logo-video:hover .hero-video {
+        transform: scale(1.03);
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-gold': '#A37F38',
+            'secondary-dark': '#1C1C1C',
+            'soft-cream': '#F8F8F8',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="text-gray-800">
+
+  <!-- HEADER & STICKY NAV -->
+  <header class="sticky top-0 z-50 shadow-md">
+    <!-- Desktop Navbar -->
+    <nav class="bg-secondary-dark text-white py-4 px-4 md:px-12 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="main.html" class="text-3xl font-extrabold tracking-tight text-primary-gold">
+        Kat La Parfuma
+      </a>
+      
+      <!-- Desktop Links -->
+      <ul class="hidden md:flex space-x-8 text-lg font-medium">
+        <li><a href="main.html" class="hover:text-primary-gold transition duration-300">Home</a></li>
+        <li><a href="perfumes.html" class="hover:text-primary-gold transition duration-300">Perfumes</a></li>
+        <li><a href="lotions.html" class="text-primary-gold border-b-2 border-primary-gold pb-1">Lotions</a></li>
+        <li><a href="#contact" class="hover:text-primary-gold transition duration-300">Contact</a></li>
+      </ul>
+      
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-white p-2 rounded-md hover:bg-gray-700 focus:outline-none">
+        <!-- Icon: Hamburger Menu -->
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu Content (Hidden by default) -->
+    <nav id="mobile-menu" class="md:hidden hidden flex-col bg-white border-b border-gray-200 py-2">
+        <a href="index.html" class="px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary-gold transition duration-300 border-t border-gray-100">Home</a>
+        <a href="perfumes.html" class="px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary-gold transition duration-300 border-t border-gray-100">Perfumes</a>
+        <a href="lotions.html" class="px-4 py-2 text-primary-gold font-semibold bg-gray-50 transition duration-300 border-t border-gray-100">Lotions</a>
+        <a href="#contact" class="px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary-gold transition duration-300 border-t border-gray-100">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION: Video Background -->
+    <section class="logo-video relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center overflow-hidden">
+      <!-- Background Video (Using a generic skincare/lotion video placeholder) -->
+      <video autoplay muted loop playsinline class="hero-video">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-beautiful-perfume-bottle-on-a-table-29777-large.mp4" type="video/mp4">
+        <!-- Using a perfume video as a close substitute for a generic luxury cosmetic video -->
+        Your browser does not support the video tag.
+      </video>
+      
+      <!-- Luxurious Overlay -->
+      <div class="absolute inset-0 video-overlay-gradient z-20"></div>
+
+      <!-- Text Content -->
+      <div class="relative z-30 p-4">
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter text-white drop-shadow-lg">
+          SKINCARE & BODY CARE
+        </h1>
+        <p class="text-xl md:text-2xl mt-2 font-light text-white italic drop-shadow-md">
+          Nourish Your Skin, Envelop Your Senses
+        </p>
+        <a href="#products" class="inline-block mt-8 px-10 py-3 bg-primary-gold text-white font-semibold text-lg rounded-full uppercase tracking-wider shadow-xl hover:bg-amber-700 transition duration-300 transform hover:scale-105">
+          Find Your Hydration
+        </a>
+      </div>
+    </section>
+
+
+    <!-- PRODUCTS SECTION: Luxury Grid -->
+    <section id="products" class="py-16 px-4 md:px-12 bg-soft-cream">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-12 text-secondary-dark">Hydrating Body Lotions & Butters</h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <!-- Product Card 1: Vanilla Kiss Lotion -->
+          <div class="product-card bg-white p-6 rounded-3xl shadow-2xl hover:shadow-primary-gold/30 hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border border-primary-gold/10">
+            <img src="https://placehold.co/400x400/FFF8DC/A37F38?text=Vanilla+Lotion" alt="Vanilla Kiss Lotion" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg border-2 border-primary-gold/50" />
+            <h3 class="text-2xl font-bold mb-2 text-secondary-dark">Vanilla Kiss Lotion</h3>
+            <p class="text-gray-600 mb-4">Rich, creamy texture with a comforting, warm vanilla and brown sugar fragrance. All-day softness.</p>
+            <span class="block text-2xl font-extrabold text-primary-gold mt-4">R250</span>
+            <button class="w-full mt-4 py-3 bg-secondary-dark text-white rounded-full font-semibold hover:bg-primary-gold transition duration-300 shadow-md">
+                Add to Cart
+            </button>
+          </div>
+
+          <!-- Product Card 2: Ocean Breeze Body Butter -->
+          <div class="product-card bg-white p-6 rounded-3xl shadow-2xl hover:shadow-primary-gold/30 hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border border-primary-gold/10">
+            <img src="https://placehold.co/400x400/90B3D6/A37F38?text=Body+Butter" alt="Ocean Breeze Body Butter" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg border-2 border-primary-gold/50" />
+            <h3 class="text-2xl font-bold mb-2 text-secondary-dark">Ocean Breeze Body Butter</h3>
+            <p class="text-gray-600 mb-4">Intense hydration in a thick butter format, featuring refreshing marine and crisp citrus notes.</p>
+            <span class="block text-2xl font-extrabold text-primary-gold mt-4">R280</span>
+            <button class="w-full mt-4 py-3 bg-secondary-dark text-white rounded-full font-semibold hover:bg-primary-gold transition duration-300 shadow-md">
+                Add to Cart
+            </button>
+          </div>
+
+          <!-- Product Card 3: Shea & Cocoa Butter -->
+          <div class="product-card bg-white p-6 rounded-3xl shadow-2xl hover:shadow-primary-gold/30 hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border border-primary-gold/10">
+            <img src="https://placehold.co/400x400/8B4513/A37F38?text=Shea+Cocoa" alt="Shea & Cocoa Butter" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg border-2 border-primary-gold/50" />
+            <h3 class="text-2xl font-bold mb-2 text-secondary-dark">Shea & Cocoa Butter Blend</h3>
+            <p class="text-gray-600 mb-4">The ultimate remedy for extra dry skin, using natural, ultra-rich, deeply moisturising extracts.</p>
+            <span class="block text-2xl font-extrabold text-primary-gold mt-4">R300</span>
+            <button class="w-full mt-4 py-3 bg-secondary-dark text-white rounded-full font-semibold hover:bg-primary-gold transition duration-300 shadow-md">
+                Add to Cart
+            </button>
+          </div>
+
+          <!-- Product Card 4: Men's Sport Hydrator -->
+          <div class="product-card bg-white p-6 rounded-3xl shadow-2xl hover:shadow-primary-gold/30 hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border border-primary-gold/10">
+            <img src="https://placehold.co/400x400/808080/A37F38?text=Mens+Lotion" alt="Men's Sport Hydrator" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg border-2 border-primary-gold/50" />
+            <h3 class="text-2xl font-bold mb-2 text-secondary-dark">Men's Sport Hydrator</h3>
+            <p class="text-gray-600 mb-4">Fast-absorbing, non-greasy lotion with a fresh, crisp cedarwood and sandalwood scent. For active skin.</p>
+            <span class="block text-2xl font-extrabold text-primary-gold mt-4">R220</span>
+            <button class="w-full mt-4 py-3 bg-secondary-dark text-white rounded-full font-semibold hover:bg-primary-gold transition duration-300 shadow-md">
+                Add to Cart
+            </button>
+          </div>
+
+          <!-- Product Card 5: Rose Glow Lotion -->
+          <div class="product-card bg-white p-6 rounded-3xl shadow-2xl hover:shadow-primary-gold/30 hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border border-primary-gold/10">
+            <img src="https://placehold.co/400x400/E3A2B5/A37F38?text=Rose+Lotion" alt="Rose Glow Lotion" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg border-2 border-primary-gold/50" />
+            <h3 class="text-2xl font-bold mb-2 text-secondary-dark">Rose Glow Lotion</h3>
+            <p class="text-gray-600 mb-4">A light, daily lotion with a delicate floral scent and subtle shimmer to enhance skin radiance.</p>
+            <span class="block text-2xl font-extrabold text-primary-gold mt-4">R270</span>
+            <button class="w-full mt-4 py-3 bg-secondary-dark text-white rounded-full font-semibold hover:bg-primary-gold transition duration-300 shadow-md">
+                Add to Cart
+            </button>
+          </div>
+
+          <!-- Product Card 6: Calming Lavender Balm -->
+          <div class="product-card bg-white p-6 rounded-3xl shadow-2xl hover:shadow-primary-gold/30 hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border border-primary-gold/10">
+            <img src="https://placehold.co/400x400/B8B8E8/A37F38?text=Lavender+Balm" alt="Calming Lavender Balm" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg border-2 border-primary-gold/50" />
+            <h3 class="text-2xl font-bold mb-2 text-secondary-dark">Calming Lavender Balm</h3>
+            <p class="text-gray-600 mb-4">A rich, aromatic balm formulated with essential lavender oil for soothing night-time moisture and relaxation.</p>
+            <span class="block text-2xl font-extrabold text-primary-gold mt-4">R260</span>
+            <button class="w-full mt-4 py-3 bg-secondary-dark text-white rounded-full font-semibold hover:bg-primary-gold transition duration-300 shadow-md">
+                Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-secondary-dark text-gray-400 text-center py-6 px-4">
+    <p class="text-sm">&copy; 2025 Kat La Parfuma | All Rights Reserved. Located in Modimolle, Limpopo.</p>
+    <div class="mt-2 text-xs">
+        Contact us: 
+        <a href="tel:+27711234567" class="hover:text-primary-gold mx-1">071-123-4567</a> | 
+        <a href="mailto:info@katlegofragrance.co.za" class="hover:text-primary-gold mx-1">info@katlegofragrance.co.za</a>
+    </div>
+  </footer>
+
+  <script>
+    // JavaScript for Mobile Menu Toggle
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu when a link is clicked
+        const menuLinks = mobileMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

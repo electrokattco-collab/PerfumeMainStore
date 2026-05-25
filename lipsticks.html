@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Lipsticks & Tints | Kat La Parfuma</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font (A modern, clean font) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom CSS for Video Hero and Font */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8F8F8; /* soft-cream */
+    }
+    /* Define custom colors in Tailwind config */
+    .video-overlay-gradient {
+        /* Gradient tuned for cosmetic/makeup feel */
+        background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 50%, rgba(28, 28, 28, 0.7) 100%);
+    }
+    .hero-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      transition: transform 1s ease;
+    }
+    .logo-video:hover .hero-video {
+        transform: scale(1.03);
+    }
+    /* Specific swatches for demonstration */
+    .swatch-crimson { background-color: #A52A2A; } /* Deep Red */
+    .swatch-nude-rose { background-color: #E0B0FF; } /* Muted Pink/Lilac */
+    .swatch-berry { background-color: #800080; } /* Royal Purple/Berry */
+    .swatch {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 9999px; /* full circle */
+        border: 3px solid #FFF;
+        box-shadow: 0 0 0 1px #A37F38;
+        transition: transform 0.3s ease;
+    }
+    .product-card:hover .swatch {
+        transform: scale(1.1);
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-gold': '#A37F38',
+            'secondary-dark': '#1C1C1C',
+            'soft-cream': '#F8F8F8',
+            'lipstick-red': '#B22222', /* Custom red tone */
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="text-gray-800">
+
+  <!-- HEADER & STICKY NAV -->
+  <header class="sticky top-0 z-50 shadow-md">
+    <!-- Desktop Navbar -->
+    <nav class="bg-secondary-dark text-white py-4 px-4 md:px-12 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="index.html" class="text-3xl font-extrabold tracking-tight text-primary-gold">
+        Kat La Parfuma
+      </a>
+      
+      <!-- Desktop Links -->
+      <ul class="hidden lg:flex space-x-6 text-lg font-medium">
+        <li><a href="index.html" class="hover:text-primary-gold transition duration-300">Home</a></li>
+        <li><a href="perfumes.html" class="hover:text-primary-gold transition duration-300">Perfumes</a></li>
+        <li><a href="lotions.html" class="hover:text-primary-gold transition duration-300">Lotions</a></li>
+        <li><a href="rollons.html" class="hover:text-primary-gold transition duration-300">Roll-Ons</a></li>
+        <li><a href="specials.html" class="hover:text-primary-gold transition duration-300">Specials</a></li>
+        <li><a href="diffusers.html" class="hover:text-primary-gold transition duration-300">Diffusers</a></li>
+        <li><a href="lipsticks.html" class="text-primary-gold border-b-2 border-primary-gold pb-1">Lipsticks</a></li>
+      </ul>
+      
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden text-white p-2 rounded-md hover:bg-gray-700 focus:outline-none">
+        <!-- Icon: Hamburger Menu -->
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu Content (Hidden by default) -->
+    <nav id="mobile-menu" class="lg:hidden hidden flex-col bg-white border-b border-gray-200 py-2">
+        <a href="index.html" class="px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary-gold transition duration-300 border-t border-gray-100">Home</a>
+        <a href="perfumes.html" class="px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary-gold transition duration-300 border-t border-gray-100">Perfumes</a>
+        <a href="lotions.html" class="px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary-gold transition duration-300 border-t border-gray-100">Lotions</a>
+        <a href="rollons.html" class="px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary-gold transition duration-300 border-t border-gray-100">Roll-Ons</a>
+        <a href="specials.html" class="px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary-gold transition duration-300 border-t border-gray-100">Specials</a>
+        <a href="diffusers.html" class="px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary-gold transition duration-300 border-t border-gray-100">Diffusers</a>
+        <a href="lipsticks.html" class="px-4 py-2 text-primary-gold font-semibold bg-gray-50 transition duration-300 border-t border-gray-100">Lipsticks</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION: Video Background -->
+    <section class="logo-video relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center overflow-hidden">
+      <!-- Background Video -->
+      <video autoplay muted loop playsinline class="hero-video">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-close-up-shot-of-a-woman-applying-lipstick-33825-large.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      
+      <!-- Luxurious Overlay -->
+      <div class="absolute inset-0 video-overlay-gradient z-20"></div>
+
+      <!-- Text Content -->
+      <div class="relative z-30 p-4">
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter text-white drop-shadow-lg">
+          LUSCIOUS LIPS. VIBRANT HUES.
+        </h1>
+        <p class="text-xl md:text-2xl mt-2 font-light text-white italic drop-shadow-md">
+          Highly Pigmented and Ultra-Moisturising Formulas
+        </p>
+        <a href="#products" class="inline-block mt-8 px-10 py-3 bg-lipstick-red text-white font-semibold text-lg rounded-full uppercase tracking-wider shadow-xl hover:bg-red-700 transition duration-300 transform hover:scale-105">
+          Find Your Shade
+        </a>
+      </div>
+    </section>
+
+
+    <!-- PRODUCTS SECTION: Luxury Grid -->
+    <section id="products" class="py-16 px-4 md:px-12 bg-soft-cream">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-12 text-secondary-dark">The Lip Collection by Finish</h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <!-- Product Card 1: Velvet Matte - Crimson Shade -->
+          <div class="product-card bg-white p-6 rounded-3xl shadow-2xl hover:shadow-primary-gold/30 hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border border-primary-gold/10">
+            <img src="https://placehold.co/400x250/F8F8F8/A37F38?text=Velvet+Matte" alt="Crimson Velvet Matte Lipstick" class="w-full h-40 object-cover rounded-xl mb-4 shadow-lg border-2 border-primary-gold/50" />
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-bold text-secondary-dark">Crimson Red</h3>
+                <!-- Color Swatch -->
+                <div class="swatch swatch-crimson" title="Crimson Red"></div>
+            </div>
+            
+            <span class="inline-block text-sm font-semibold px-3 py-1 bg-lipstick-red/10 text-lipstick-red rounded-full mb-3">Velvet Matte Finish</span>
+            <p class="text-gray-600 mb-4">A timeless, highly-pigmented matte red that locks in color for 12 hours without compromise. Hydrating formula prevents drying.</p>
+            <span class="block text-2xl font-extrabold text-primary-gold mt-4">R180</span>
+            <button class="w-full mt-4 py-3 bg-secondary-dark text-white rounded-full font-semibold hover:bg-primary-gold transition duration-300 shadow-md">
+                Add to Cart
+            </button>
+          </div>
+
+          <!-- Product Card 2: Silky Satin - Nude Rose Shade -->
+          <div class="product-card bg-white p-6 rounded-3xl shadow-2xl hover:shadow-primary-gold/30 hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border border-primary-gold/10">
+            <img src="https://placehold.co/400x250/F8F8F8/A37F38?text=Silky+Satin" alt="Nude Rose Silky Satin Lipstick" class="w-full h-40 object-cover rounded-xl mb-4 shadow-lg border-2 border-primary-gold/50" />
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-bold text-secondary-dark">Nude Rose</h3>
+                <!-- Color Swatch -->
+                <div class="swatch swatch-nude-rose" title="Nude Rose"></div>
+            </div>
+
+            <span class="inline-block text-sm font-semibold px-3 py-1 bg-purple-500/10 text-purple-600 rounded-full mb-3">Silky Satin Finish</span>
+            <p class="text-gray-600 mb-4">Creamy, comfortable color with a luxurious sheen. Enriched with Vitamin E for continuous moisture and a plump look.</p>
+            <span class="block text-2xl font-extrabold text-primary-gold mt-4">R175</span>
+            <button class="w-full mt-4 py-3 bg-secondary-dark text-white rounded-full font-semibold hover:bg-primary-gold transition duration-300 shadow-md">
+                Add to Cart
+            </button>
+          </div>
+
+          <!-- Product Card 3: Plumping Lip Tint - Berry Shade -->
+          <div class="product-card bg-white p-6 rounded-3xl shadow-2xl hover:shadow-primary-gold/30 hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border border-primary-gold/10">
+            <img src="https://placehold.co/400x250/F8F8F8/A37F38?text=Plumping+Tint" alt="Berry Plumping Lip Tint" class="w-full h-40 object-cover rounded-xl mb-4 shadow-lg border-2 border-primary-gold/50" />
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-bold text-secondary-dark">Midnight Berry</h3>
+                <!-- Color Swatch -->
+                <div class="swatch swatch-berry" title="Midnight Berry"></div>
+            </div>
+
+            <span class="inline-block text-sm font-semibold px-3 py-1 bg-red-800/10 text-red-800 rounded-full mb-3">Glossy Tint Finish</span>
+            <p class="text-gray-600 mb-4">A lightweight, buildable stain for a natural flush and a subtle cooling, plumping sensation. High-shine, low-maintenance.</p>
+            <span class="block text-2xl font-extrabold text-primary-gold mt-4">R150</span>
+            <button class="w-full mt-4 py-3 bg-secondary-dark text-white rounded-full font-semibold hover:bg-primary-gold transition duration-300 shadow-md">
+                Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-secondary-dark text-gray-400 text-center py-6 px-4">
+    <p class="text-sm">&copy; 2025 Kat La Parfuma | All Rights Reserved. Located in Modimolle, Limpopo.</p>
+    <div class="mt-2 text-xs">
+        Contact us: 
+        <a href="tel:+27711234567" class="hover:text-primary-gold mx-1">071-123-4567</a> | 
+        <a href="mailto:info@katlegofragrance.co.za" class="hover:text-primary-gold mx-1">info@katlegofragrance.co.za</a>
+    </div>
+  </footer>
+
+  <script>
+    // JavaScript for Mobile Menu Toggle
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu when a link is clicked
+        const menuLinks = mobileMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
